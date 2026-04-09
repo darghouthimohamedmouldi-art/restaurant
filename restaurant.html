@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Belle Assiette</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; color: #2c2c2a; }
+
+  /* NAVBAR */
+  .navbar { background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); }
+  .navbar-brand { font-size: 1.6rem; color: #d4a942 !important; letter-spacing: 1px; }
+  .nav-link { color: #f5f5f0 !important; font-size: 0.9rem; letter-spacing: 0.5px; }
+  .nav-link:hover { color: #d4a942 !important; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    position: relative;
+  }
+  .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.52); }
+  .hero-content { position: relative; z-index: 1; color: #fff; }
+  .hero-content h1 { font-size: 3.5rem; letter-spacing: 3px; color: #d4a942; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  .hero-content p { font-size: 1.2rem; margin: 1rem 0 2rem; color: #f0e8d6; }
+  .btn-gold { background: #d4a942; color: #fff; border: none; padding: 14px 40px; font-size: 1rem; border-radius: 2px; letter-spacing: 1px; transition: background 0.3s; }
+  .btn-gold:hover { background: #b88a2a; color: #fff; }
+
+  /* SECTION TITLE */
+  .section-title { font-size: 2rem; color: #2c2c2a; position: relative; display: inline-block; padding-bottom: 10px; }
+  .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: #d4a942; }
+
+  /* ABOUT */
+  .about { background: #faf8f3; }
+  .about img { width: 100%; height: 360px; object-fit: cover; border-radius: 4px; }
+
+  /* MENU CARDS */
+  .menu-card { border: none; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
+  .menu-card img { height: 220px; object-fit: cover; }
+  .menu-card .price { color: #d4a942; font-size: 1.25rem; font-weight: bold; }
+  .menu-card .badge-cat { background: #d4a942; color: #fff; font-size: 0.72rem; letter-spacing: 1px; border-radius: 2px; }
+
+  /* GALLERY */
+  .gallery { background: #faf8f3; }
+  .gallery-img { width: 100%; height: 220px; object-fit: cover; border-radius: 4px; transition: transform 0.3s, filter 0.3s; }
+  .gallery-img:hover { transform: scale(1.03); filter: brightness(0.88); }
+
+  /* RESERVATION */
+  .reservation {
+    background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80') center/cover fixed;
+    position: relative;
+  }
+  .reservation::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.65); }
+  .reservation .container { position: relative; }
+  .reservation .card { background: rgba(255,255,255,0.97); border: none; border-radius: 8px; }
+  .form-control:focus, .form-select:focus { border-color: #d4a942; box-shadow: 0 0 0 3px rgba(212,169,66,0.18); }
+
+  /* FOOTER */
+  footer { background: #1a1a18; color: #b0a898; }
+  footer .brand { color: #d4a942; font-size: 1.4rem; }
+  footer a { color: #b0a898; text-decoration: none; }
+  footer a:hover { color: #d4a942; }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">La Belle Assiette</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li><a class="nav-link" href="#about">À propos</a></li>
+        <li><a class="nav-link" href="#menu">Menu</a></li>
+        <li><a class="nav-link" href="#gallery">Galerie</a></li>
+        <li><a class="nav-link" href="#reservation">Réservation</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>La Belle Assiette</h1>
+    <p>Une expérience gastronomique inoubliable au cœur de la ville</p>
+    <a href="#menu" class="btn btn-gold me-2">Voir le Menu</a>
+    <a href="#reservation" class="btn btn-outline-light">Réserver une table</a>
+  </div>
+</section>
+
+<!-- ========== À PROPOS ========== -->
+<section class="about py-5" id="about">
+  <div class="container py-4">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=700&q=80" alt="Notre cuisine">
+      </div>
+      <div class="col-md-6">
+        <span class="text-uppercase" style="color:#d4a942;font-size:0.8rem;letter-spacing:2px;">Notre histoire</span>
+        <h2 class="section-title mt-2 mb-4">Passion & Saveurs</h2>
+        <p class="text-muted lh-lg">Fondé en 1998, La Belle Assiette est né d'une passion pour la gastronomie française. Notre chef étoilé, Pierre Moreau, sublime les produits locaux pour créer des plats qui éveillent les sens.</p>
+        <p class="text-muted lh-lg mt-3">Chaque assiette est une œuvre d'art, chaque repas, un voyage inoubliable à travers les saveurs de la cuisine française.</p>
+        <div class="row mt-4 text-center">
+          <div class="col-4">
+            <h3 style="color:#d4a942">25+</h3>
+            <small class="text-muted">Ans d'expérience</small>
+          </div>
+          <div class="col-4">
+            <h3 style="color:#d4a942">3★</h3>
+            <small class="text-muted">Étoiles Michelin</small>
+          </div>
+          <div class="col-4">
+            <h3 style="color:#d4a942">80</h3>
+            <small class="text-muted">Couverts</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MENU ========== -->
+<section class="py-5" id="menu" style="background:#fff;">
+  <div class="container py-4 text-center">
+    <span class="text-uppercase" style="color:#d4a942;font-size:0.8rem;letter-spacing:2px;">Découvrez</span>
+    <h2 class="section-title mt-2 mb-5">Notre Menu</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card menu-card h-100">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" class="card-img-top" alt="Entrée">
+          <div class="card-body text-start p-3">
+            <span class="badge badge-cat mb-2">Entrée</span>
+            <h5 class="card-title">Foie Gras Poêlé</h5>
+            <p class="card-text text-muted small">Foie gras de canard, chutney de figues et brioche maison.</p>
+            <div class="price mt-2">28 €</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card menu-card h-100">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" class="card-img-top" alt="Plat">
+          <div class="card-body text-start p-3">
+            <span class="badge badge-cat mb-2">Plat</span>
+            <h5 class="card-title">Filet de Bœuf Rossini</h5>
+            <p class="card-text text-muted small">Filet de bœuf, escalope de foie gras, sauce périgueux.</p>
+            <div class="price mt-2">56 €</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card menu-card h-100">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80" class="card-img-top" alt="Dessert">
+          <div class="card-body text-start p-3">
+            <span class="badge badge-cat mb-2">Dessert</span>
+            <h5 class="card-title">Soufflé au Chocolat</h5>
+            <p class="card-text text-muted small">Soufflé chaud, crème anglaise à la vanille de Tahiti.</p>
+            <div class="price mt-2">18 €</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALERIE ========== -->
+<section class="gallery py-5" id="gallery">
+  <div class="container py-4 text-center">
+    <span class="text-uppercase" style="color:#d4a942;font-size:0.8rem;letter-spacing:2px;">Photos</span>
+    <h2 class="section-title mt-2 mb-5">Notre Galerie</h2>
+    <div class="row g-3">
+      <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" class="gallery-img" alt="salle"></div>
+      <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" class="gallery-img" alt="cuisine"></div>
+      <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" class="gallery-img" alt="plat"></div>
+      <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80" class="gallery-img" alt="chef"></div>
+      <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" class="gallery-img" alt="viande"></div>
+      <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" class="gallery-img" alt="bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RÉSERVATION ========== -->
+<section class="reservation py-5" id="reservation">
+  <div class="container py-5 text-center">
+    <h2 class="text-white mb-2" style="font-size:2rem;letter-spacing:2px;">Réserver une Table</h2>
+    <p class="text-white-50 mb-5">Nous nous réjouissons de vous accueillir</p>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Votre nom">
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="Email">
+            </div>
+            <div class="col-md-6">
+              <input type="date" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <input type="time" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <select class="form-select">
+                <option>Nombre de personnes</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5+</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <input type="tel" class="form-control" placeholder="Téléphone">
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="3" placeholder="Demandes spéciales..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-gold w-100" id="reserveBtn">Confirmer la réservation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="py-5" id="contact" style="background:#fff;">
+  <div class="container py-4 text-center">
+    <h2 class="section-title mb-5">Nous Trouver</h2>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-3">
+        <div style="font-size:2rem">📍</div>
+        <h6 class="mt-2">Adresse</h6>
+        <p class="text-muted small">12 Rue de la Paix<br>75001 Paris, France</p>
+      </div>
+      <div class="col-md-3">
+        <div style="font-size:2rem">🕐</div>
+        <h6 class="mt-2">Horaires</h6>
+        <p class="text-muted small">Lun – Ven : 12h – 23h<br>Sam – Dim : 11h – 00h</p>
+      </div>
+      <div class="col-md-3">
+        <div style="font-size:2rem">📞</div>
+        <h6 class="mt-2">Téléphone</h6>
+        <p class="text-muted small">+33 1 42 00 00 00</p>
+      </div>
+      <div class="col-md-3">
+        <div style="font-size:2rem">✉️</div>
+        <h6 class="mt-2">Email</h6>
+        <p class="text-muted small">contact@belleAssiette.fr</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="py-4">
+  <div class="container text-center">
+    <div class="brand mb-2">La Belle Assiette</div>
+    <p class="small mb-2">© 2024 La Belle Assiette. Tous droits réservés.</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TripAdvisor</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Confirmation réservation
+  document.getElementById('reserveBtn').addEventListener('click', () => {
+    const btn = document.getElementById('reserveBtn');
+    btn.textContent = '✓ Réservation confirmée !';
+    btn.style.background = '#3b6d11';
+    setTimeout(() => {
+      btn.textContent = 'Confirmer la réservation';
+      btn.style.background = '';
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
